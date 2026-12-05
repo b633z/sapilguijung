@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학교폭력(성 사안) 신고서·보호자 의견서 및 대응 가이드 (v9)</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #eef3f8;
+    --accent: #2563eb;
+    --danger: #dc2626;
+    --border: #cbd5e1;
+    --border-dark: #475569;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f1f5f9;
+    --doc-width: 820px;
+    --doc-font: 13.5px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Compact Top Control Bar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-title {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .save-status {
+    font-size: 11.5px;
+    background: rgba(255,255,255,0.16);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 400;
+  }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .size-controls {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 2px 4px;
+    gap: 2px;
+    margin-right: 4px;
+  }
+
+  .size-label {
+    font-size: 11.5px;
+    padding: 0 5px;
+    color: #e2e8f0;
+  }
+
+  .btn-size {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .btn-size:hover,
+  .btn-size.active {
+    background: rgba(255,255,255,0.28);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 5px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .btn-print { background: #10b981; color: #fff; }
+  .btn-print:hover { background: #059669; }
+  .btn-copy { background: #3b82f6; color: #fff; }
+  .btn-copy:hover { background: #2563eb; }
+  .btn-sub { background: rgba(255,255,255,0.18); color: #fff; }
+  .btn-sub:hover { background: rgba(255,255,255,0.28); }
+  .btn-danger { background: #ef4444; color: #fff; }
+  .btn-danger:hover { background: #dc2626; }
+
+  /* Compact Tabs */
+  .tab-bar {
+    max-width: var(--doc-width);
+    margin: 12px auto 0;
+    display: flex;
+    gap: 4px;
+    padding: 0 10px;
+    transition: max-width 0.2s ease;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 9px 6px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 7px 7px 0 0;
+    background: #e2e8f0;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    border-color: var(--border);
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.04);
+  }
+
+  /* Document Sheet (Responsive Screen View) */
+  .sheet-wrapper {
+    max-width: var(--doc-width);
+    margin: 0 auto 36px;
+    padding: 0 10px;
+    transition: max-width 0.2s ease;
+  }
+
+  .sheet {
+    display: none;
+    background: #fff;
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    font-size: var(--doc-font);
+  }
+
+  .sheet.active {
+    display: block;
+  }
+
+  /* Official Document Styling */
+  .doc-header {
+    text-align: center;
+    border-bottom: 2px solid #111;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .doc-header h1 {
+    margin: 0 0 4px;
+    font-size: 1.45em;
+    letter-spacing: 0.5px;
+    color: #111;
+  }
+
+  .doc-header .doc-subtitle {
+    font-size: 0.92em;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .recipient-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  .recipient-row input {
+    font-weight: 700;
+    font-size: 1em;
+    width: 210px;
+  }
+
+  .section-title {
+    font-size: 1.06em;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 5px 10px;
+    margin: 16px 0 8px;
+  }
+
+  .sub-title {
+    font-size: 0.98em;
+    font-weight: 700;
+    color: #111;
+    margin: 10px 0 5px;
+  }
+
+  /* Tables */
+  table.form-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 0.98em;
+  }
+
+  table.form-table th,
+  table.form-table td {
+    border: 1px solid var(--border-dark);
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+
+  table.form-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    text-align: center;
+    width: 18%;
+    color: #111;
+    white-space: nowrap;
+  }
+
+  table.form-table td {
+    width: 32%;
+  }
+
+  table.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 0.94em;
+  }
+
+  table.info-table th,
+  table.info-table td {
+    border: 1px solid var(--border-dark);
+    padding: 7px 9px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.info-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+    text-align: center;
+    color: #111;
+  }
+
+  /* Roadmap Cards */
+  .roadmap-step {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    background: #f8fafc;
+  }
+
+  .roadmap-step.step-1 { border-left-color: #2563eb; }
+  .roadmap-step.step-2 { border-left-color: #d97706; }
+  .roadmap-step.step-3 { border-left-color: #059669; }
+
+  .roadmap-badge {
+    display: inline-block;
+    font-size: 0.85em;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: #fff;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  .step-1 .roadmap-badge { background: #2563eb; }
+  .step-2 .roadmap-badge { background: #d97706; }
+  .step-3 .roadmap-badge { background: #059669; }
+
+  .roadmap-title {
+    font-size: 1em;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 5px;
+  }
+
+  .roadmap-desc {
+    font-size: 0.94em;
+    color: #334155;
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .roadmap-desc li {
+    margin-bottom: 3px;
+  }
+
+  .winter-box {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.94em;
+    color: #1e3a8a;
+    margin-bottom: 12px;
+  }
+
+  .winter-box strong {
+    color: #1e40af;
+  }
+
+  /* Inputs & Textareas - NEVER clip text */
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.98em;
+    color: #111;
+    background: #fafcff;
+    border: 1px dashed #94a3b8;
+    border-radius: 4px;
+    padding: 6px 8px;
+    line-height: 1.6;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  input[type="text"]:focus,
+  input[type="date"]:focus,
+  textarea:focus {
+    outline: none;
+    border: 1px solid var(--accent);
+    background: #fff;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 76px;
+    overflow-y: auto;
+    display: block;
+  }
+
+  .inline-input {
+    display: inline-block !important;
+    width: auto !important;
+    min-width: 120px;
+  }
+
+  .req-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+
+  .req-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 0.98em;
+    color: #111;
+  }
+
+  .req-header input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  /* Signature block */
+  .sign-block {
+    margin-top: 22px;
+    text-align: right;
+    padding-top: 14px;
+    border-top: 1px solid #cbd5e1;
+  }
+
+  .sign-statement {
+    text-align: center;
+    font-size: 0.98em;
+    margin-bottom: 14px;
+    color: #111;
+  }
+
+  .sign-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 1em;
+    font-weight: 700;
+  }
+
+  .sign-row input {
+    width: 140px;
+    text-align: center;
+  }
+
+  /* Helper tips */
+  .guide-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    color: #78350f;
+    margin-bottom: 12px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 8px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95em;
+  }
+
+  .checklist-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+  }
+
+  .checklist-item.checked span {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .log-row {
+    display: grid;
+    grid-template-columns: 135px 125px 1fr 34px;
+    gap: 6px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-sm:hover { background: #e2e8f0; }
+
+  /* Q&A Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    background: #fff;
+  }
+
+  .qa-question {
+    font-weight: 700;
+    font-size: 0.98em;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .qa-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .tip-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.9em;
+  }
+
+  .tip-card strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 3px;
+  }
+
+  @media (max-width: 680px) {
+    .tip-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Strategy Tab Cards */
+  .problem-box {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 4px solid #dc2626;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .strategy-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    background: #fff;
+  }
+
+  .strategy-header {
+    font-weight: 700;
+    font-size: 0.96em;
+    color: var(--primary);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .strategy-num {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.8em;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  .script-box {
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Print mirror divs for seamless multi-page textareas */
+  .print-mirror {
+    display: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #000;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .toast.show { opacity: 1; }
+
+  /* Mobile / Narrow Screen */
+  @media (max-width: 680px) {
+    .sheet {
+      padding: 16px 14px;
+    }
+    .tab-bar {
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tab-btn {
+      border-radius: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .log-row {
+      grid-template-columns: 1fr;
+    }
+    table.form-table th {
+      width: 24%;
+      font-size: 12px;
+    }
+  }
+
+  /* PRINT STYLES */
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      color: #000;
+    }
+
+    .toolbar,
+    .tab-bar,
+    .no-print,
+    .guide-box {
+      display: none !important;
+    }
+
+    .sheet-wrapper {
+      max-width: none !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sheet {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: 13px !important;
+    }
+
+    .section-title {
+      background: #f1f5f9 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      color: #000;
+      border-left: 3.5px solid #000;
+      page-break-after: avoid;
+    }
+
+    .req-card,
+    .roadmap-step,
+    .winter-box,
+    .qa-card,
+    .tip-card,
+    .problem-box,
+    .strategy-card,
+    .script-box {
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .req-card {
+      border: 1px solid #94a3b8;
+    }
+
+    .req-card.unchecked-hide {
+      display: none !important;
+    }
+
+    table.form-table th,
+    table.info-table th {
+      background: #f1f5f9 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      border: none !important;
+      background: transparent !important;
+      padding: 2px 0 !important;
+      color: #000 !important;
+    }
+
+    textarea {
+      display: none !important;
+    }
+
+    .print-mirror {
+      display: block !important;
+      padding: 2px 0;
+    }
+
+    .sign-block {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Toolbar -->
+<div class="toolbar no-print">
+  <div class="toolbar-left">
+    <span class="toolbar-title">학교폭력(성 사안) 서류 작성 및 대응 가이드 (v9)</span>
+    <span class="save-status" id="saveStatus">자동저장 대기</span>
+  </div>
+  <div class="toolbar-actions">
+    <div class="size-controls" title="화면 보기 크기 조절">
+      <span class="size-label">보기</span>
+      <button class="btn-size" data-size="compact" onclick="setViewSize('compact')">작게</button>
+      <button class="btn-size active" data-size="normal" onclick="setViewSize('normal')">보통</button>
+      <button class="btn-size" data-size="wide" onclick="setViewSize('wide')">크게</button>
+    </div>
+    <button class="btn btn-print" onclick="printCurrentSheet()">인쇄 / PDF 저장</button>
+    <button class="btn btn-copy" onclick="copyCurrentAsText()">한글(HWP)용 복사</button>
+    <button class="btn btn-sub" onclick="exportJSON()">JSON 백업</button>
+    <button class="btn btn-sub" onclick="document.getElementById('jsonFileInput').click()">불러오기</button>
+    <input type="file" id="jsonFileInput" accept=".json" style="display:none" onchange="importJSON(event)">
+    <button class="btn btn-danger" onclick="resetToDefault()">초기화</button>
+  </div>
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar no-print">
+  <button class="tab-btn active" data-tab="tab-parent" onclick="switchTab('tab-parent')">1. 보호자 의견서</button>
+  <button class="tab-btn" data-tab="tab-student" onclick="switchTab('tab-student')">2. 피해학생 진술서</button>
+  <button class="tab-btn" data-tab="tab-guide" onclick="switchTab('tab-guide')">3. 대응 순서·소통기록</button>
+  <button class="tab-btn" data-tab="tab-qa" onclick="switchTab('tab-qa')">4. 조사관 예상 Q&amp;A</button>
+  <button class="tab-btn" data-tab="tab-strategy" onclick="switchTab('tab-strategy')">5. 심증·논리 대응 전략</button>
+</div>
+
+<div class="sheet-wrapper">
+
+  <!-- ==================== TAB 1: 보호자 의견서 ==================== -->
+  <div id="tab-parent" class="sheet active">
+    <div class="guide-box no-print">
+      <strong>사용 안내:</strong> 상단 <strong>[보기: 작게/보통/크게]</strong>로 화면 크기를 조절할 수 있으며, 모든 입력 칸은 내용 길이에 맞춰 자동 확장됩니다(우측 하단을 끌어 직접 높이 조절도 가능). <strong>[인쇄 / PDF 저장]</strong> 시 A4 공문 서식으로 깔끔하게 출력됩니다.
+    </div>
+
+    <div class="doc-header">
+      <h1>학교폭력(성 사안) 발생 신고 및 보호자 의견서</h1>
+      <p class="doc-subtitle">「학교폭력예방 및 대책에 관한 법률」에 따른 공식 사안 접수 및 보호자 의견 진술</p>
+    </div>
+
+    <div class="recipient-row">
+      <div>수신: <input type="text" id="p_recipient" data-field="p_recipient" value="OO초등학교장 귀하"></div>
+      <div>작성일: <input type="date" id="p_date" data-field="p_date" value="2026-12-03" class="inline-input"></div>
+    </div>
+
+    <div class="section-title">1. 관련 학생 및 작성자 인적사항</div>
+    <table class="form-table">
+      <tr>
+        <th>피해학생<br>(B학생)</th>
+        <td><input type="text" data-field="p_victim" value="5학년 O반 OOO"></td>
+        <th>가해 추정 학생<br>(A학생)</th>
+        <td><input type="text" data-field="p_perpetrator" value="5학년 2반 추정 OOO"></td>
+      </tr>
+      <tr>
+        <th>작성자(보호자)</th>
+        <td><input type="text" data-field="p_parent_name" value="OOO (피해학생 부/모)"></td>
+        <th>보호자 연락처</th>
+        <td><input type="text" data-field="p_parent_phone" value="010-OOOO-OOOO"></td>
+      </tr>
+    </table>
+
+    <div class="section-title">2. 사건 발생 경위 (육하원칙)</div>
+    <table class="form-table">
+      <tr>
+        <th>발생 일시</th>
+        <td><input type="text" data-field="p_inc_date" value="2026년 12월 2일(수) 점심시간"></td>
+        <th>발생 장소</th>
+        <td><input type="text" data-field="p_inc_place" value="교내 운동장 구름사다리 및 그 주변"></td>
+      </tr>
+      <tr>
+        <th>목격자(참고인)</th>
+        <td colspan="3"><input type="text" data-field="p_witnesses" value="같은 반 친구 1명 진술서 제출 완료(만진 장면은 직접 못 봤으나 피해학생이 '하지 마, 왜 그랬어'라고 말하는 것을 들었다고 진술, 학폭담당교사 접수)"></td>
+      </tr>
+    </table>
+
+    <div class="sub-title">가. 당시 상황 및 구체적 피해 내용</div>
+    <textarea data-field="p_inc_detail">피해학생(B)은 같은 반 친구들과 운동장 구름사다리에서 매달리며 놀고 있었습니다. 이때 평소 전혀 친분이 없고 같은 반이 된 적도 없는 타 반(5학년 2반) 가해학생(A)이 다가와, 구름사다리 두 칸에 매달려 있어 방어가 어려운 상태였던 피해학생의 성기(또는 성기 주변)를 1차례 고의로 만졌습니다. (피해학생은 2학기 때 가해학생의 누나와 같은 셔틀을 타면서 존재만 알게 되었고, 셔틀을 타는 다른 5학년 친구의 이야기를 통해 어쩌다 이름만 알게 된 사이일 뿐 전혀 친분이 없습니다.)
+피해학생이 즉시 "하지 말라"고 거부 의사를 밝히며 "왜 그러느냐"고 묻자, 가해학생은 "네가 만만해 보여서"라는 인신모욕적 발언을 하였습니다. 이후 피해학생이 다시 구름사다리를 타려고 하자 가해학생이 재차 만지려고 주위를 도는 듯한 행동을 보여, 피해학생은 이를 피하기 위해 결국 매달리지 못하고 내려왔습니다.</textarea>
+
+    <div class="sub-title">나. 사건 인지 경위</div>
+    <textarea data-field="p_inc_aware">피해학생은 갑작스러운 기습추행과 모욕적 언행에 크게 당황하였고, 성기 부위를 침해당한 수치심 때문에 친구들에게 떠벌리거나 교내에서 쉽게 말을 꺼내지 못하였습니다. 사건 직후 돌아오는 길에 극심한 분노로 발을 굴리거나 공중에 발차기를 하는 등 과하게 분풀이할 정도로 큰 충격을 받았으나 당일 담임교사에게 바로 신고하지 못하였고, 방과 후 학원 수업을 마치고 귀가한 뒤 당일 밤 9시경 보호자에게 피해 사실을 알렸습니다.</textarea>
+
+    <div class="section-title">3. 선행 괴롭힘 정황 (지속성 및 고의성)</div>
+    <textarea data-field="p_prior">본 사건은 일회성 우발 행위가 아닙니다. 피해학생의 진술에 따르면, 가해학생(A)은 2026년 11월경에도 교내 복도와 화장실 등에서 마주칠 때마다 3차례 이상 고의로 어깨를 부딪히거나(어깨빵) 언어적 간섭을 반복해 왔습니다.
+피해학생이 11월 당시 이에 대응하거나 신고하지 않았던 이유는, 1학기 회장 활동 중 규칙 문제로 같은 반의 다른 학생과 마찰이 있었을 때 10월경 담임교사로부터 "그런 아이들과 부딪치지 말고 무시하라"는 조언을 들었기 때문입니다. 이에 피해학생은 11월의 괴롭힘도 조언대로 그냥 무시하고 넘어가려 했으나, 오히려 가해학생이 이를 악용해 신체적 성추행으로 수위를 높인 만큼 지속성과 고의성이 매우 높은 관계성 폭력으로 판단됩니다.</textarea>
+
+        <div class="section-title">3-1. 핵심 정황증거 및 초기 조사 과정의 문제 제기 (진술 오염 우려)</div>
+    <textarea data-field="p_evidence">1) CCTV 부재 및 핵심 정황증거: 운동장 구름사다리 사안 특성상 CCTV 영상이 없으나, 피해학생은 가해학생과 전혀 친분이 없어(2학기 때 가해학생 누나와 같은 셔틀을 타면서 어쩌다 이름만 알게 된 사이) 수치스러운 성 사안을 거짓으로 지어낼 동기가 전혀 없습니다. 또한 당시 피해학생이 가해학생과 함께 있었음을 알고 "하지 마, 왜 그랬어"라고 거부 의사를 밝힌 말을 직접 들은 같은 반 친구 1명의 진술서가 학폭담당교사에게 이미 제출되었습니다. 사건 직후 돌아오는 길에 화가 나 발을 굴리거나 공중 발차기로 분풀이한 정황, 기습추행의 수치심으로 말을 꺼내기 어려워하다 귀가 후 보호자에게 털어놓은 경위, 그리고 억울함과 심리적 충격으로 현재 교내 상담을 받고 있는 사실 모두 피해 진술의 일관성과 신빙성을 뒷받침합니다.
+2) 가해학생 소속 학급(5학년 2반) 내 유사 행태 목격 및 추가 조사 요청: 피해학생은 평소 지나가면서 5학년 2반에서 친구들의 성기를 만지려 하거나 바지를 벗기려는 장난을 치는 모습을 직접 목격한 바 있습니다. 일반화하기는 어렵겠으나, 전담조사관님께서 가해학생의 평소 성향과 5학년 2반 내에 그러한 성적 장난 문화·분위기가 있었는지, 가해학생이 그렇게 노는 것을 목격한 친구들이 있는지 객관적으로 조사해 주시기를 정중히 요청드립니다.
+3) 가해학생 진술 오염 우려 및 초기 확인 기회 상실: 피해학생은 학교에서 즉시 진술서를 작성한 반면, 가해학생은 사건 다음 날 2~3교시에 조퇴하여 담임교사나 학폭담당교사가 현장에서 즉시 사실관계를 확인할 초기 기회를 놓쳤고, 이후 가해학생이 집에서 서류를 작성해 제출하였습니다. 가정에서 작성하는 과정에서 진술이 축소·왜곡(진술 오염)되었을 가능성이 크므로, 조사 및 심의 과정에서 이 점을 반드시 고려하여 엄정하게 판단해 주시기 바랍니다.</textarea>
+
+<div class="section-title">4. 피해학생의 평소 성향 및 현재 심리 상태</div>
+    <textarea data-field="p_emotion">피해학생(B)은 평소 씩씩하고 밝은 성격으로 학업과 학교생활 전반에서 매우 성실하고 모범적인 아이였습니다. 이처럼 건강한 자존감을 지니고 바르게 생활해 오던 학생이 일면식도 없는 가해학생에게 불시에 민감한 신체 부위를 침해당하고, "만만해 보여서"라는 인신모욕적 발언까지 들으면서 극심한 분노와 모멸감을 호소하고 있습니다.
+특히 피해학생은 자신의 신체가 함부로 침해되고 이유 없이 무시당했다는 사실에 참기 힘들 정도의 억울함과 분노를 느끼고 있으며, "피해자인 내가 왜 이 일을 증명해야 하는지 이해가 안 된다"며 큰 억울함을 호소하고 있습니다.
+더불어 사건 접수 후 2일째인 12월 4일(금) 하교 시 학교에서 마주쳤을 때 가해학생이 피해학생을 노골적으로 눈흘김하고 지나가는 등 2차 피해 및 보복성 행동으로 느껴지는 태도를 보여 극심한 불쾌감과 위축감을 느꼈습니다. 또한 주변 친구들이 "가해학생과 무슨 일이 있냐"고 물어보는 상황 때문에 오히려 자신이 잘못한 사람처럼 비치는 것 같아 분노와 심리적 고통이 가중되고 있습니다. 피해학생은 이 억울함과 심리적 충격으로 현재 교내 상담을 받고 있는 상태이며, 즉각적이고 철저한 분리 조치 및 가해학생에 대한 학교 차원의 엄중한 경고, 그리고 지속적인 전문 상담 지원이 절실합니다.</textarea>
+
+    <div class="section-title">5. 보호자 요구사항</div>
+
+    <div class="req-card" id="card_req1">
+      <div class="req-header">
+        <input type="checkbox" data-check="req1" checked onchange="toggleCardPrint(this, 'card_req1')">
+        <span>가. 동성 간 장난으로 축소하지 않는 원칙적·공식적 사안 처리</span>
+      </div>
+      <textarea data-field="p_req1">동성 간에 있을 수 있는 가벼운 장난으로 축소하거나 안일하게 판단하는 것은 미성년자에게 왜곡된 성인식을 심어줄 우려가 큽니다. 학교폭력예방법 및 성 사안 처리 지침에 따라 학교장 자체해결이 아닌 학교폭력대책심의위원회 회부 등 공식 절차대로 엄정하게 처리해 주시기를 요청합니다.</textarea>
+    </div>
+
+    <div class="req-card" id="card_req2">
+      <div class="req-header">
+        <input type="checkbox" data-check="req2" checked onchange="toggleCardPrint(this, 'card_req2')">
+        <span>나. 피해학생 보호조치 및 가·피해학생 분리 (즉시 분리 및 6학년 반 분리)</span>
+      </div>
+      <textarea data-field="p_req2">1) 사안 인지 즉시 가·피해학생 분리 조치를 철저히 시행해 주시기 바랍니다.
+2) 사건 접수 후 2일째 학교에서 발생한 가해학생의 눈흘김 등 2차 피해 및 보복성으로 비치는 행동에 대해, 학교 차원에서 가해학생 및 가해 측 보호자에게 재발 금지 및 접근·응시 금지에 대한 공식 경고를 즉시 조치해 주시기 바랍니다.
+3) 폭력과 모욕으로 자존감에 상처를 입은 피해학생의 회복을 위해 학교 차원의 전문 심리상담(Wee클래스 및 외부 전문기관 연계 등)을 지원해 주시기 바랍니다.
+4) 2027학년도 6학년 진급 시 가해학생과 반드시 다른 학급으로 분리 배정해 주시기를 공식 요청합니다.</textarea>
+    </div>
+
+    <div class="req-card" id="card_req3">
+      <div class="req-header">
+        <input type="checkbox" data-check="req3" checked onchange="toggleCardPrint(this, 'card_req3')">
+        <span>다. 가해학생 및 가해 측 보호자의 진심 어린 사과</span>
+      </div>
+      <textarea data-field="p_req3">형식적인 사과가 아니라, 가해학생 본인이 성적 신체 접촉과 모욕적 언행, 지속적 괴롭힘의 잘못을 명확히 인지하고 피해학생이 납득할 수 있는 수준의 진심 어린 사과를 하기를 원합니다. 아울러 양육자인 가해학생 보호자의 책임 있는 진심 어린 사과가 반드시 필요합니다.</textarea>
+    </div>
+
+    <div class="req-card" id="card_req4">
+      <div class="req-header">
+        <input type="checkbox" data-check="req4" checked onchange="toggleCardPrint(this, 'card_req4')">
+        <span>라. 교내 성 사안·관계성 폭력 전수조사 및 인성교육·재발 방지 대책</span>
+      </div>
+      <textarea data-field="p_req4">피해학생이 평소 지나가면서 5학년 2반에서 성기를 만지려 하거나 바지를 벗기려는 등의 부적절한 장난을 목격한 바 있습니다. 이에 해당 학급을 포함한 교내 유사 성 사안 및 관계성 폭력 여부를 확인하기 위한 학생 대상 전수조사(실태조사)를 요청하며, 학교 차원의 실질적인 성인지·인성 교육 강화 및 재발 방지 대책을 수립해 주시기를 바랍니다.</textarea>
+    </div>
+
+    <div class="sign-block">
+      <div class="sign-statement">위 내용은 사실과 다름이 없음을 확인하며, 관계 법령과 절차에 따른 공정한 조사 및 조치를 요청합니다.</div>
+      <div class="sign-row">
+        <span>작성자 (피해학생 보호자):</span>
+        <input type="text" data-field="p_sign_name" value="OOO">
+        <span>(서명 또는 인)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: 피해학생 진술서 ==================== -->
+  <div id="tab-student" class="sheet">
+    <div class="guide-box no-print">
+      <strong>작성 안내:</strong> 전담조사관 면담 전 학생과 함께 기억을 정리하거나, 학교 제출용 학생 확인서 초안으로 활용하세요. 초등학교 5학년 학생의 실제 말투로 자연스럽게 수정해서 작성하는 것이 가장 신빙성이 높습니다.
+    </div>
+
+    <div class="doc-header">
+      <h1>피해학생 사안 진술서 (확인서)</h1>
+      <p class="doc-subtitle">사건 당시의 사실관계와 피해학생 본인의 생각·감정을 정리한 문서입니다.</p>
+    </div>
+
+    <table class="form-table">
+      <tr>
+        <th>작성 학생</th>
+        <td><input type="text" data-field="s_name" value="5학년 O반 OOO"></td>
+        <th>작성 일자</th>
+        <td><input type="date" data-field="s_date" value="2026-12-03"></td>
+      </tr>
+      <tr>
+        <th>사건 일시</th>
+        <td><input type="text" data-field="s_inc_date" value="2026년 12월 2일 점심시간"></td>
+        <th>사건 장소</th>
+        <td><input type="text" data-field="s_inc_place" value="운동장 구름사다리 및 그 주변"></td>
+      </tr>
+    </table>
+
+    <div class="section-title">1. 언제, 어디서, 누가 나에게 어떤 행동을 했나요? (구체적인 부위와 횟수)</div>
+    <textarea data-field="s_q1">2026년 12월 2일 점심시간에 운동장 구름사다리에서 우리 반 친구들과 매달리며 놀고 있었습니다.
+그때 같은 반이었던 적도 없고 전혀 친하지 않은 5학년 2반 OOO이 다가왔습니다. (2학기 때 그 아이 누나와 같은 셔틀을 타면서 존재만 알게 되었고, 셔틀 타는 5학년 친구가 이야기해서 어쩌다 이름만 알게 된 사이입니다.) 내가 구름사다리 두 칸에 매달려 있어서 피할 수 없는 상태였는데, OOO이 내 성기(또는 성기 주변)를 1번 만졌습니다. 그 뒤에 내가 다시 구름사다리를 타려고 할 때도 또 만지려고 주위를 도는 것 같아서 결국 매달리지 못하고 내려왔습니다.</textarea>
+
+    <div class="section-title">2. 내가 어떻게 반응했고, 상대방은 무슨 말을 했나요?</div>
+    <textarea data-field="s_q2">내가 깜짝 놀라서 "하지 마!"라고 말하고 "왜 그래?"라고 물었더니, 그 아이가 "네가 만만해 보여서"라고 말했습니다. 갑자기 당한 기습추행이라 너무 당황스럽고 수치스러워서 친구들에게 떠벌리거나 학교에서 바로 말을 꺼내기 어려웠습니다. 사건을 겪고 돌아오는 길에 너무 화가 나서 발을 굴리거나 공중에 발차기를 하는 등 혼자 분풀이를 했고, 학원이 끝나고 밤 9시쯤 집에 와서 부모님께 말씀드렸습니다.</textarea>
+
+    <div class="section-title">3. 그 자리에 같이 있던 친구들(목격자)은 누구인가요?</div>
+    <textarea data-field="s_q3">그때 구름사다리 근처에서 같이 놀고 있던 우리 반 친구 OOO이 있습니다. 그 친구가 정확히 만지는 장면까지는 못 봤지만, 제가 "하지 마", "왜 그랬어"라고 말하는 걸 들었다고 진술서를 써서 선생님께 제출했습니다.</textarea>
+
+    <div class="section-title">4. 그전에도 비슷한 괴롭힘이나 불편한 일이 있었나요?</div>
+    <textarea data-field="s_q4">네, 있었습니다. 지난 11월에도 복도나 화장실에서 마주칠 때마다 그 아이가 3번 넘게 일부러 내 어깨를 치고 지나가거나(어깨빵), 쓸데없이 말을 걸며 시비를 걸었습니다. 나는 그 아이와 친한 사이도 아니고 잘 알지도 못합니다.
+1학기 때 회장을 하면서 규칙을 말하다가 우리 반의 다른 아이와 자꾸 부딪혀서, 10월쯤 담임선생님께서 엄마에게 전화로 부딪치지 말고 그냥 무시하라고 하셨었습니다. 그래서 11월에 그 아이가 괴롭힐 때도 그냥 무시하자고 생각해서 참고 넘어갔었습니다.</textarea>
+
+    <div class="section-title">5. 지금 내 기분은 어떻고, 앞으로 어떻게 되길 바라나요?</div>
+    <textarea data-field="s_q5">잘 모르는 아이가 내 몸을 함부로 만지고, 만만하다고 무시하는 말을 해서 정말 화가 나고 억울해서 참을 수가 없습니다. 게다가 금요일 하교할 때 그 아이가 나를 흘겨보듯 쳐다봐서 기분이 너무 나빴고, 친구들이 무슨 일 있냐고 물어볼 때마다 내가 잘못한 사람처럼 되는 것 같아 너무 분하고, 너무 억울해서 지금 학교에서 상담도 받고 있습니다.
+사실 용서해 주고 싶은 마음은 없지만, 부모님께서 신경을 많이 쓰시는 것도 그렇고, 그 아이가 잘못을 인정하고 진심으로 사과하면서 다시는 이런 행동을 하지 않겠다고 다짐했으면 좋겠습니다. 앞으로 학교에서 마주치거나 6학년 때 같은 반이 되지 않았으면 좋겠습니다.</textarea>
+
+    <div class="sign-block">
+      <div class="sign-statement">위의 내용은 내가 직접 겪은 사실 그대로입니다.</div>
+      <div class="sign-row">
+        <span>작성자 (학생):</span>
+        <input type="text" data-field="s_sign_name" value="OOO">
+        <span>(서명)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: 현실 대응 순서 & 체크리스트 ==================== -->
+  <div id="tab-guide" class="sheet">
+    <div class="doc-header">
+      <h1>추천 현실 대응 순서·체크리스트 및 소통 기록</h1>
+      <p class="doc-subtitle">학부모님 보관·관리용 (학폭위·형사·민사 단계별 전략 및 방학 전후 대응 안내)</p>
+    </div>
+
+    <div class="section-title">1. 추천 현실 대응 순서 (단계별 로드맵)</div>
+
+    <div class="roadmap-step step-1">
+      <div class="roadmap-title"><span class="roadmap-badge">1단계 (지금 당장)</span>학폭위 정식 접수 + 초기 증거 확보 + 심리상담 시작</div>
+      <ul class="roadmap-desc">
+        <li>학교(담임교사·생활인권부)에 <strong>보호자 의견서 서면 제출</strong> 및 <strong>즉시 분리 조치</strong> 요청.</li>
+        <li>겨울방학이 시작되기 전에 당시 구름사다리 <strong>목격자(같은 반 친구들) 면담 조사</strong>가 신속히 진행되도록 요청.</li>
+        <li>성 사안의 <strong>경찰 통보 여부</strong>를 학교 측에 확인 (교원은 법적 신고의무자).</li>
+        <li>피해학생의 자존감 회복과 객관적 피해 기록을 위해 <strong>Wee클래스 또는 외부 소아청소년정신과·심리상담센터</strong> 초기 상담 시작.</li>
+      </ul>
+    </div>
+
+    <div class="roadmap-step step-2">
+      <div class="roadmap-title"><span class="roadmap-badge">2단계 (사안조사 ~ 학폭위)</span>전담조사관 조사 대응 및 가해 측 태도 확인</div>
+      <ul class="roadmap-desc">
+        <li>전담조사관 면담 시 12월 2일 사안(성기 접촉 1회 및 재차 시도 + "만만해 보여서" 발언)과 <strong>11월 선행 괴롭힘(3회 이상)</strong>을 빠짐없이 진술.</li>
+        <li>가해 측이 사실을 인정하고 진심 어린 사과를 하는지, 아니면 축소·부인하는지 태도를 면밀히 확인.</li>
+        <li>만약 가해 측이 전면 부인하거나 학교 조사가 미온적일 경우, 이 시점에 <strong>경찰 정식 신고</strong>를 병행하여 공적 수사 기록 확보 검토.</li>
+      </ul>
+    </div>
+
+    <div class="roadmap-step step-3">
+      <div class="roadmap-title"><span class="roadmap-badge">3단계 (학폭위 종료 후)</span>조치 이행 확인 및 민사소송(손해배상) 여부 결정</div>
+      <ul class="roadmap-desc">
+        <li><strong>2027학년도 6학년 진급 시 반 분리 배정</strong> 확정 여부 및 학교의 전수조사·인성교육 대책 확인.</li>
+        <li>학폭위에서 가해 사실이 인정되었음에도 가해 측 부모가 사과를 거부하거나 2차 가해를 할 경우, <strong>학폭위 결과 통지서 + 심리상담·진료 기록</strong>을 근거로 가해학생 부모(민법 제755조 감독자 책임)에게 내용증명 발송 또는 민사 손해배상 청구 진행.</li>
+        <li>미성년자 성 침해 손해배상 소멸시효는 피해학생이 성년이 될 때까지 진행되지 않으므로(민법 제766조 제3항) 서두르지 않고 학폭위 결과를 본 뒤 결정해도 충분함.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">2. 학폭위 · 형사(경찰) · 민사소송 한눈에 비교</div>
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th style="width:18%">구분</th>
+          <th style="width:18%">대상 / 기관</th>
+          <th style="width:34%">기대 효과 (장점)</th>
+          <th style="width:30%">고려할 점 (부담)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>학폭위</strong><br>(필수 권장)</td>
+          <td>학교·교육지원청</td>
+          <td>공식 사실 확정, 즉시 분리·6학년 반 분리, 피해학생 심리상담 지원, 가해학생 조치</td>
+          <td>교육적 조치 중심이라 금전 배상·형사 처벌은 없음</td>
+        </tr>
+        <tr>
+          <td><strong>형사 절차</strong><br>(경찰 신고)</td>
+          <td>경찰·가정법원<br>소년부</td>
+          <td>경찰의 공적 조사(강제력), 가해 측에 강한 경각심 부여, 소년보호처분(수강명령 등) 가능</td>
+          <td>만 10~11세는 촉법소년이라 형사처벌(전과) 불가; 피해학생 추가 진술 부담</td>
+        </tr>
+        <tr>
+          <td><strong>민사소송</strong><br>(손해배상)</td>
+          <td>가해학생 <strong>부모</strong><br>(민법 제755조)</td>
+          <td>가해 측이 발뺌·적반하장일 때 가장 강력한 법적·금전적 책임 추궁 수단</td>
+          <td>소송 기간(6개월 이상) 및 변호사 비용 등 실익 비교 필요</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="winter-box">
+      <strong>[겨울방학 직전(12월 초) 시기별 핵심 포인트]</strong><br>
+      • <strong>절차는 방학 중에도 중단되지 않습니다:</strong> 전담조사관 조사와 교육지원청 학폭위는 방학 중에도 정상 진행됩니다.<br>
+      • <strong>방학 전 접수가 중요한 이유:</strong> 방학이 시작되면 목격자(같은 반 친구들) 연락·면담이 어려워지고, 1~2월에 6학년 반 편성 작업이 진행됩니다. 지금(12월 초) 접수해 두어야 목격자 진술 확보와 6학년 반 분리가 확실히 반영됩니다.<br>
+      • <strong>기다리는 동안 할 수 있는 일:</strong> 방학 기간은 아이가 학교 눈치를 보지 않고 외부 심리상담 등을 통해 자존감을 회복하고, 추후 증빙이 될 상담 기록을 남기기에 오히려 유리한 시간입니다.
+    </div>
+
+    <div class="section-title">3. 단계별 필수 대응 체크리스트</div>
+    <div id="checklistContainer">
+      <label class="checklist-item"><input type="checkbox" data-check="chk1"><span><strong>[1단계 신고]</strong> 담임교사 및 생활인권부(학폭 책임교사)에 성 사안임을 명시하여 구두 신고 + 보호자 의견서 서면 제출</span></label>
+      <label class="checklist-item"><input type="checkbox" data-check="chk2"><span><strong>[2단계 즉시분리]</strong> 가·피해학생 즉시 분리 조치(최대 7일 이내) 및 피해학생 Wee클래스/외부 심리상담 긴급보호 요청</span></label>
+      <label class="checklist-item"><input type="checkbox" data-check="chk3"><span><strong>[3단계 목격자 확보]</strong> 방학 전 12월 2일 점심시간 구름사다리 목격자(같은 반 친구들) 명단을 학교/전담조사관에 전달</span></label>
+      <label class="checklist-item"><input type="checkbox" data-check="chk4"><span><strong>[4단계 사안조사]</strong> 교육지원청 학교폭력 전담조사관 면담 시 11월 선행 괴롭힘(어깨빵·언어간섭 3회 이상) 반드시 진술</span></label>
+      <label class="checklist-item"><input type="checkbox" data-check="chk5"><span><strong>[5단계 심의회]</strong> 학교장 자체해결 부동의 확인 및 교육지원청 학폭위 회부 → 최종 보호자 의견서 제출 및 출석 진술</span></label>
+      <label class="checklist-item"><input type="checkbox" data-check="chk6"><span><strong>[6단계 후속조치]</strong> 2027학년도 6학년 진급 시 반 분리 배정 확정, 전수조사 및 재발방지·인성교육 결과 회신 확인</span></label>
+      <label class="checklist-item"><input type="checkbox" data-check="chk7"><span><strong>[증빙·법적 판단]</strong> 심리상담 소견서/진료확인서 보관 → 학폭위 결과 및 가해 측 태도에 따라 민·형사 추가 대응 결정</span></label>
+    </div>
+
+    <div class="section-title">4. 학교·기관 소통 기록 일지 (통화·문자·면담)</div>
+    <div id="logContainer"></div>
+    <div class="no-print" style="margin-top:8px;">
+      <button class="btn-sm" onclick="addLogRow()">+ 소통 기록 행 추가</button>
+    </div>
+
+    <div class="section-title">5. 학부모 핵심 주의사항 및 메모</div>
+    <textarea data-field="g_notes">1. 가해 측과의 직접 접촉 주의: 사과 요구 및 의사 전달은 학교(전담기구/담임교사)를 통해 공식적으로 진행하는 것이 안전합니다.
+2. '동성 간 장난' 축소 경계: 상대방의 의사에 반한 성기 접촉(1회) 및 재차 시도, '만만해 보여서'라는 모욕 발언, 11월 3회 이상 선행 괴롭힘이 결합된 명백한 학교폭력(성 사안)임을 명확히 유지합니다.
+3. 기록 보관: 학교와 주고받은 문자, 알림장, 통화 일시와 핵심 내용을 위 소통 일지에 날짜별로 남겨두세요.</textarea>
+  </div>
+
+
+  <!-- ==================== TAB 4: 전담조사관 예상 질문 및 답변 ==================== -->
+  <div id="tab-qa" class="sheet">
+    <div class="guide-box no-print">
+      <strong>연습 및 출력 안내:</strong> 전담조사관 면담 전 아이와 함께 읽어보며 핵심 사실과 감정을 자연스럽게 정리하는 용도입니다. 이름(OOO)이나 세부 표현을 아이 말투에 맞게 직접 수정한 뒤 <strong>[인쇄 / PDF 저장]</strong>하여 출력해 두실 수 있습니다.
+    </div>
+
+    <div class="doc-header">
+      <h1>학교폭력 전담조사관 면담 예상 질문 및 답변 가이드</h1>
+      <p class="doc-subtitle">피해학생 면담 준비 · 사실관계 일관성 및 감정 표현 정리용 (심화본)</p>
+    </div>
+
+    <div class="section-title">조사 전 학생이 꼭 기억할 3가지 원칙</div>
+    <div class="tip-grid">
+      <div class="tip-card">
+        <strong>1. 외워서 말하지 않기</strong>
+        문장을 그대로 외우지 말고 핵심 사실과 내 진짜 감정만 기억해 평소 자기 말투로 자연스럽게 말합니다.
+      </div>
+      <div class="tip-card">
+        <strong>2. 모르는 건 솔직히 말하기</strong>
+        정확한 시각이나 기억이 흐릿한 부분은 지어내지 말고 "정확한 시간은 기억 안 나는데 점심시간이었어요"라고 답합니다.
+      </div>
+      <div class="tip-card">
+        <strong>3. 위축되지 않고 단호하게</strong>
+        "장난이었을 수도 있지 않을까?"라고 물어도 위축되지 말고 "친하지도 않고 일부러 그랬어요"라고 분명히 말합니다.
+      </div>
+    </div>
+
+    <div class="section-title">① 가해학생과의 평소 관계 및 평소 행실</div>
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q1</span><span>A학생이랑 원래 친한 사이였니? 같은 반이었던 적이 있어?</span></div>
+      <textarea data-field="qa_1">아니요, 같은 반이었던 적도 없고 서로 전혀 친분이 없는 사이예요. 단지 2학기 때 그 아이 누나와 같은 셔틀을 타게 되면서 그 아이의 존재만 알게 되었고, 셔틀 타는 다른 5학년 친구가 이야기해서 어쩌다 이름만 알게 된 사이예요. 평소 말도 안 섞어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q2</span><span>평소에 A학생이 다른 친구들한테도 비슷하게 행동하는 걸 본 적이 있니?</span></div>
+      <textarea data-field="qa_2">네, 지나가면서 본 적이 있어요. 5학년 2반에서 다른 친구들 성기를 만지려고 하거나 바지를 벗기려는 장난을 치는 걸 본 적이 있어요. 주변 친구들도 A가 원래 그런 아이라고 말하고요. 일반화하기는 어렵겠지만, 조사관님께서 A의 평소 성향이나 5학년 2반에 그런 성적인 장난 분위기가 있었는지, A가 그렇게 노는 걸 본 친구들이 있는지 꼭 한 번 조사해 주셨으면 좋겠어요.</textarea>
+    </div>
+
+    <div class="section-title">② 12월 2일 당일 사건 경위 (가장 중요)</div>
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q3</span><span>그날 점심시간에 어디서 누구랑 무엇을 하고 있었니?</span></div>
+      <textarea data-field="qa_3">12월 2일 점심시간에 운동장 구름사다리에서 우리 반 친구들이랑 매달리며 놀고 있었어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q4</span><span>A학생이 구체적으로 어떻게 했는지 말해줄 수 있어?</span></div>
+      <textarea data-field="qa_4">제가 구름사다리 두 칸에 두 팔로 매달려 있어서 몸을 피할 수 없는 상태였는데, A가 일부러 다가와서 제 성기(또는 성기 주변)를 한 번 만졌어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q5</span><span>실수로 스친 것 같았니, 아니면 일부러 만진 것 같았니?</span></div>
+      <textarea data-field="qa_5">일부러 만진 게 확실해요. 매달려 있는 저한테 일부러 다가와서 만졌고, 제가 바로 하지 말라고 했는데도 "네가 만만해서"라고 말하더니, 그 뒤에 다시 타려고 할 때 또 만지려고 주위를 도는 것 같았어요. 그래서 또 당할까 봐 기분 나쁘고 무서워서 결국 매달리지 못하고 내려왔어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q6</span><span>만졌을 때 너는 어떻게 반응했고, A는 무슨 말을 했어?</span></div>
+      <textarea data-field="qa_6">제가 깜짝 놀라서 바로 "하지 마! 왜 그랬어?"라고 따졌더니, A가 "네가 만만해 보여서"라고 말했어요. 그 말을 듣고 너무 무시당하는 느낌이라 화가 났어요.</textarea>
+    </div>
+
+    <div class="section-title">③ 11월 선행 괴롭힘 및 당시 대응하지 않았던 이유</div>
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q7</span><span>그날(12월 2일) 전에도 A학생 때문에 기분 나쁘거나 힘들었던 적이 있었니?</span></div>
+      <textarea data-field="qa_7">네, 있었어요. 11월에도 복도나 화장실에서 마주칠 때마다 A가 3번 넘게 일부러 제 어깨를 치고 지나가고(어깨빵), 친하지도 않은데 쓸데없이 말을 걸면서 시비를 걸었어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q8</span><span>11월에 그런 일이 있었을 때 왜 대응하거나 선생님·부모님께 말씀 안 드렸어?</span></div>
+      <textarea data-field="qa_8">제가 1학기 때 회장이었는데, 친구들 관심을 받으려고 하는 같은 반 다른 아이한테 규칙을 말하다가 자꾸 부딪혔거든요. 그래서 10월쯤 담임선생님께서 엄마에게 전화하셔서 그런 아이들과 부딪치지 말고 그냥 무시하라고 하셨어요. 그 말씀이 기억나서 11월에 A가 괴롭힐 때도 그냥 무시하자고 생각하고 참고 넘어갔었어요. 그런데 이번에는 제 몸을 함부로 만지고 만만하다고까지 해서 더는 참을 수가 없었어요.</textarea>
+    </div>
+
+    <div class="section-title">④ 당일 신고 경위 및 목격자(참고인)</div>
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q9</span><span>그날 학교에서 바로 담임선생님께 말씀드리지 않고 밤에 부모님께 말한 이유가 있어?</span></div>
+      <textarea data-field="qa_9">갑자기 당한 기습추행이라 너무 당황스럽고 수치스러워서 친구들한테 떠벌리거나 선생님께 바로 말을 꺼내기가 너무 어려웠어요. 그 일을 겪고 돌아오는 길에 너무 화가 나서 발을 굴리거나 공중에 발차기를 하는 등 액션을 과하게 하면서 혼자 분풀이를 했어요. 그리고 학원 끝나고 밤 9시쯤 집에 와서 부모님께 말씀드렸어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q10</span><span>그때 옆에서 보거나 들은 친구(목격자)가 있니?</span></div>
+      <textarea data-field="qa_10">네, 구름사다리 옆에서 같이 놀던 우리 반 친구 한 명이 있었어요. 그 친구가 정확하게 만지는 장면까지는 못 봤지만, 제가 A한테 "하지 마", "왜 그랬어"라고 말하는 걸 들었다고 진술서를 써서 학폭 담당 선생님께 제출했어요.</textarea>
+    </div>
+
+    <div class="section-title">⑤ 사건 이후 2차 피해(마주침·주변 시선) 및 현재 감정</div>
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q11</span><span>사건 이후에 A학생을 학교에서 다시 마주친 적이 있니? 그때 어땠어?</span></div>
+      <textarea data-field="qa_11">네, 사건 접수하고 2일째 되는 날(금요일 하교 때) 학교에서 마주쳤는데, A가 저를 노골적으로 눈흘김을 하고 지나갔어요. 보복하는 것 같고 기분이 굉장히 나빴어요. 학교에서 가해자에게 이런 행동을 못 하도록 확실히 경고를 주셨으면 좋겠어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q12</span><span>요즘 학교생활하면서 특히 힘들거나 억울한 점이 있어?</span></div>
+      <textarea data-field="qa_12">주변 친구들이 저한테 "A랑 무슨 일 있냐"고 자꾸 물어보는데, 오히려 제가 뭔가 잘못한 사람처럼 되는 것 같아서 너무 화가 나고 분해요. A는 아마 자기가 안 했다고 발뺌할 것 같은데, 제가 피해자인데 이걸 증명해야 하는 상황 자체가 이해가 안 되고 너무 억울해서 지금 교내 상담도 받고 있어요.</textarea>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-question"><span class="qa-badge">Q13</span><span>A학생이나 학교에 바라는 점이 있어?</span></div>
+      <textarea data-field="qa_13">A가 자기 잘못을 인정하고 진심으로 사과했으면 좋겠고, 다시는 저나 다른 친구들에게 이런 행동을 하지 않겠다는 다짐을 받고 싶어요. 그리고 앞으로 학교에서 저한테 다가오지 않았으면 좋겠고, 6학년 때 절대 같은 반이 안 됐으면 좋겠어요.</textarea>
+    </div>
+
+    <div class="section-title">⑥ 마지막 질문 (하고 싶은 말 — 핵심 감정 전달)</div>
+    <div class="qa-card" style="border: 1.5px solid var(--accent); background: #f8fbff;">
+      <div class="qa-question"><span class="qa-badge" style="background: var(--accent);">Q14</span><span>마지막으로 조사관님께 더 하고 싶은 말이 있니?</span></div>
+      <textarea data-field="qa_14">저는 A랑 친하지도 않고 2학기 때 셔틀 때문에 어쩌다 이름만 겨우 알게 된 사이인데, 제가 왜 이런 창피한 일을 지어내겠어요. 지금 CCTV라도 제 장면을 찍은 게 있으면 너무 좋겠는데, 제가 피해자인데 이걸 증명해야 하는 게 이해가 안 돼요. 너무 억울해서 교내 상담까지 받고 있어요.
+그리고 금요일 하교 때 A가 저를 흘겨보는 느낌이 들게 쳐다봐서 기분이 굉장히 나빴고, 친구들이 A랑 무슨 일 있냐고 물어보는 것도 오히려 제가 잘못한 사람처럼 되는 것 같아 너무 화가 나고 분해요.
+A는 아마도 안 했다고 말할 거예요. 저는 학교에서 바로 진술서를 썼는데 A는 다음 날 조퇴하고 집에서 진술서를 써왔다고 들었어요. 저도 지나가면서 5학년 2반에서 친구들 성기를 만지려고 하거나 바지를 벗기려는 장난을 치는 걸 본 적이 있어요. 일반화하기는 어렵겠지만, 조사관님께서 A의 평소 성향이나 5학년 2반에서 그런 장난 분위기가 있었는지, A가 그렇게 노는 걸 본 친구들이 있는지 꼭 한 번 조사해 주셨으면 좋겠어요.
+제가 원하는 건 그 학생의 진심 어린 사과입니다. 사실 용서해 주고 싶은 마음이 없어요. 하지만 이런 일로 오히려 저희 부모님이 신경을 많이 쓰시는 걸 보면서, 진심으로 사과만 해준다면 용서는 어렵지만 잘못을 인정했기에 그나마 된 거라고 생각은 하는데, 솔직히 이게 맞는 건지 잘 모르겠어요. 저는 단지 진심 어린 사과를 받고, 가해자가 다시는 이런 행동을 하지 않겠다는 다짐을 받고 싶어요.</textarea>
+    </div>
+
+    <div class="section-title">보호자 참고 및 확인서 서명 전 필수 체크</div>
+    <div class="winter-box">
+      • <strong>보호자 동석 요청 가능:</strong> 초등학생 성 사안이므로 조사 전 학교·전담조사관에게 보호자(신뢰관계인) 동석을 요청할 수 있습니다. (단, 아이가 말할 때 중간에 끼어들지 않고 심리적 지지 역할만 수행)<br>
+      • <strong>서명 전 필수 확인 키워드 6가지:</strong> 면담 후 확인서에 서명하기 전 아래 내용이 빠짐없이 기록되었는지 꼭 확인하세요.<br>
+      &nbsp;&nbsp;1) 구름사다리 두 칸 매달림 중 성기(주변) <strong>1회 접촉</strong> + 다시 타려 할 때 <strong>재차 시도하여 매달리지 못함</strong><br>
+      &nbsp;&nbsp;2) <strong>"네가 만만해 보여서"</strong>라는 모욕적 발언 및 <strong>목격자(같은 반 친구 1명) 진술서 제출 완료</strong> ("하지 마, 왜 그랬어" 청취)<br>
+      &nbsp;&nbsp;3) <strong>11월 3회 이상</strong> 복도·화장실 어깨빵·언어 간섭 및 대응 보류 사유(<strong>1학기 회장 활동·10월 담임교사 '무시하라' 조언</strong>)<br>
+      &nbsp;&nbsp;4) 기습추행의 수치심으로 당일 친구·교사에게 못 말했고, <strong>돌아오는 길에 공중 발차기로 분풀이</strong>한 정황<br>
+      &nbsp;&nbsp;5) <strong>접수 2일째(금) 하교 시 가해학생의 눈흘김(2차 피해·보복성)</strong>에 대한 학교 차원의 경고 요구<br>
+      &nbsp;&nbsp;6) <strong>5-2반 내 성기 접촉·바지 벗기기 장난 목격(조사관 추가 조사 요청)</strong> 및 <strong>셔틀·누나로 이름만 안 사이(무고 동기 부재)</strong><br>
+      &nbsp;&nbsp;7) 피해학생의 요구: <strong>진심 어린 사과, 재발 방지 다짐, 6학년 반 분리</strong>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 5: 심증·논리 대응 전략 ==================== -->
+  <div id="tab-strategy" class="sheet">
+    <div class="guide-box no-print">
+      <strong>전략 정리 및 출력 안내:</strong> 물증(CCTV)이 없고 상대방이 부인(모르쇠)하는 상황에서, 조사관과 학폭위원의 심증·공감을 이끌어내기 위한 6가지 핵심 논리와 추가 조사 요청 사항입니다. 모든 항목은 수정·자동저장·A4 인쇄가 가능합니다.
+    </div>
+
+    <div class="doc-header">
+      <h1>무물증·상대방 부인(모르쇠) 대응 전략 및 심증 논리 정리</h1>
+      <p class="doc-subtitle">전담조사관 면담 및 학폭위 심의 대비용 (보호자·학생 핵심 논리 구조)</p>
+    </div>
+
+    <div class="section-title">1. 현재 상황의 핵심 문제점</div>
+    <div class="problem-box">
+      <textarea data-field="st_problem">• 객관적 영상 증빙자료(CCTV)가 없음.
+• 가해학생(A) 측은 사실을 인정하지 않고 '모르쇠(안 했다)'로 부인할 가능성이 높으며, 보호자 진술서도 미제출 상태임.
+• 피해학생 측은 사실을 주장하고 있어, 진술 간 다툼(진실 공방)의 여지가 있음.
+• 단, 5학년 2반 담임교사를 직접 거론하면 교사가 방어적으로 나와 사안이 축소될 우려가 있으므로, 학생 본인의 목격과 일관된 정황으로 조사관의 심증과 공감을 얻는 전략이 필요함.</textarea>
+    </div>
+
+    <div class="section-title">2. 해결책 — 조사관의 심증과 공감을 얻는 6가지 핵심 논리</div>
+
+    <div class="strategy-card">
+      <div class="strategy-header"><span class="strategy-num">논리 1</span><span>서로 친분이 전혀 없다 (무고·거짓말 동기의 완전한 부재)</span></div>
+      <textarea data-field="st_sol1">가해학생과 같은 반이 된 적도 없고 전혀 친분이 없는 사이임. 단지 2학기 때 가해학생 누나와 같은 셔틀을 타면서 존재만 알게 되었고, 셔틀을 타는 다른 5학년 친구가 이야기해서 어쩌다 이름만 알게 되었을 뿐임. 일면식도 없는 상대를 지목해 수치스러운 성 사안을 거짓으로 꾸며낼 이유가 전혀 없음.</textarea>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-header"><span class="strategy-num">논리 2</span><span>구름사다리 현장의 제3자 정황증거 확보 (목격자 진술서 제출 완료)</span></div>
+      <textarea data-field="st_sol2">당시 구름사다리 장소에서 피해학생이 가해학생과 함께 있었음을 알고, 피해학생이 즉각 "하지 마, 왜 그랬어"라고 거부·항의하는 말을 직접 들은 같은 반 친구 1명의 진술서를 이미 받아 학폭담당교사에게 제출하였음.</textarea>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-header"><span class="strategy-num">논리 3</span><span>실제 피해로 인한 심리적 충격 (교내 상담 진행 중)</span></div>
+      <textarea data-field="st_sol3">평소 씩씩하고 모범적이던 피해학생이 사건 이후 극심한 분노와 억울함, 주변 시선에 대한 스트레스로 인해 현재 실제로 교내 상담을 받고 있음. (거짓 주장이 아닌 실제 심리적 피해의 객관적 흔적)</textarea>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-header"><span class="strategy-num">논리 4</span><span>5학년 2반 내 유사 성적 장난 목격 (교사 언급 제외, 학생 목격 중심)</span></div>
+      <textarea data-field="st_sol4">피해학생이 평소 지나가면서 5학년 2반에서 친구들의 성기를 만지려 하거나 바지를 벗기려는 장난을 치는 모습을 직접 본 적이 있음. (5-2반 선생님이 곤란해지지 않도록 교사 언급은 피하고, 학생이 직접 본 분위기 중심으로 조사관에게 전달)</textarea>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-header"><span class="strategy-num">논리 5</span><span>구체적 발언("네가 만만해서") 및 회피 행동(주위 배회로 내려옴)</span></div>
+      <textarea data-field="st_sol5">단순 우발 접촉이 아니라 거부 의사 표현 시 "네가 만만해서"라는 구체적 발언이 있었으며, 다시 타려고 할 때 또 만지려고 주위를 도는 것 같아 결국 매달리지 못하고 내려온 구체적 회피 정황이 존재함.</textarea>
+    </div>
+
+    <div class="strategy-card">
+      <div class="strategy-header"><span class="strategy-num">논리 6</span><span>사건 직후 돌아오는 길의 분풀이 행동 (자연스러운 피해 반응)</span></div>
+      <textarea data-field="st_sol6">기습추행의 수치심 때문에 친구들에게 떠벌리지 못했으나, 사건을 겪고 돌아오는 길에 화를 참지 못해 발을 굴리거나 공중 발차기 등 액션을 과하게 하며 분풀이했던 흔적이 있음. 사건 직후의 감정선과 행동이 일관되게 연결됨.</textarea>
+    </div>
+
+    <div class="section-title">3. 전담조사관에게 추가로 조사를 요청할 핵심 사항</div>
+    <div class="winter-box">
+      <textarea data-field="st_request">일반화하기는 어렵겠지만, 가해학생이 사실을 부인하는 상황에서 아래 사항을 전담조사관님께서 객관적으로 더 조사해 주시기를 정중히 요청합니다.
+1) 가해학생(A)의 평소 학교생활 성향 및 교우 관계
+2) 5학년 2반 내에 성기를 만지려 하거나 바지를 벗기는 등 성적인 부분의 놀이나 장난 문화가 있었는지 여부
+3) 가해학생(A)이 평소 다른 친구들에게 그렇게 장난치며 노는 것을 본 친구들이 있는지 여부
+4) 피해학생은 학교에서 즉시 진술서를 작성한 반면, 가해학생은 다음 날 2~3교시 조퇴 후 집에서 진술서를 작성해 온 경위(진술 오염 가능성)</textarea>
+    </div>
+
+    <div class="section-title">4. 상대방 '모르쇠' 대응용 핵심 진술 멘트 (면담 마무리 참고)</div>
+    <div class="script-box">
+      <textarea data-field="st_script">"저는 A랑 친하지도 않고 2학기 때 셔틀 때문에 어쩌다 이름만 겨우 알게 된 사이인데, 제가 왜 이런 창피한 일을 지어내겠어요. CCTV가 없어서 답답하지만, 옆에서 제가 '하지 마, 왜 그랬어'라고 한 걸 들은 친구 진술서도 있고, 저는 그날 너무 화가 나서 돌아오는 길에 발을 구르며 분풀이하고 억울해서 교내 상담까지 받고 있어요. 일반화하기는 어렵겠지만, 조사관님께서 A가 평소에 5학년 2반에서 어떻게 노는지, 그런 장난을 본 친구들이 있는지 꼭 한 번 알아보시면 좋겠어요."</textarea>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">저장되었습니다.</div>
+
+<script>
+  const STORAGE_KEY = 'sv_report_form_v9';
+  const VIEW_SIZE_KEY = 'sv_report_view_size_v9';
+  let defaultData = {};
+  let logs = [
+    { date: '2026-12-03', target: '담임교사 / 생활인권부', content: '사안 최초 신고 및 보호자 의견서 제출, 즉시 분리 요청, 목격자(같은 반 친구 1명) 진술서 접수 완료' },
+    { date: '2026-12-04', target: '경찰서 / 학교', content: '가해학생 다음날 2~3교시 조퇴 후 집에서 진술서 작성(진술 오염 우려), 접수 2일째 눈흘김 발생(학교 경고 요청), 5-2반 성기·바지 장난 목격 정황 정리(조사관 추가 조사 요청 예정)' }
+  ];
+
+  // View Size Controller
+  function setViewSize(mode) {
+    const root = document.documentElement;
+    if (mode === 'compact') {
+      root.style.setProperty('--doc-width', '680px');
+      root.style.setProperty('--doc-font', '12.5px');
+    } else if (mode === 'wide') {
+      root.style.setProperty('--doc-width', '960px');
+      root.style.setProperty('--doc-font', '14.5px');
+    } else {
+      root.style.setProperty('--doc-width', '820px');
+      root.style.setProperty('--doc-font', '13.5px');
+    }
+    document.querySelectorAll('.btn-size').forEach(b => {
+      b.classList.toggle('active', b.dataset.size === mode);
+    });
+    try { localStorage.setItem(VIEW_SIZE_KEY, mode); } catch (e) {}
+    setTimeout(syncAllTextareas, 60);
+  }
+
+  // Capture initial default values from HTML
+  function captureDefaults() {
+    defaultData = { fields: {}, checks: {}, logs: JSON.parse(JSON.stringify(logs)) };
+    document.querySelectorAll('[data-field]').forEach(el => {
+      defaultData.fields[el.dataset.field] = el.value;
+    });
+    document.querySelectorAll('[data-check]').forEach(el => {
+      defaultData.checks[el.dataset.check] = el.checked;
+    });
+  }
+
+  // Auto-resize textarea & sync print mirror
+  function syncTextarea(ta) {
+    if (!ta) return;
+    const sheet = ta.closest('.sheet');
+    if (sheet && !sheet.classList.contains('active')) return;
+    ta.style.height = 'auto';
+    const targetHeight = Math.max(76, ta.scrollHeight + 8);
+    ta.style.height = targetHeight + 'px';
+
+    let mirror = ta.nextElementSibling;
+    if (!mirror || !mirror.classList.contains('print-mirror')) {
+      mirror = document.createElement('div');
+      mirror.className = 'print-mirror';
+      ta.parentNode.insertBefore(mirror, ta.nextSibling);
+    }
+    mirror.textContent = ta.value;
+  }
+
+  function syncAllTextareas() {
+    document.querySelectorAll('textarea').forEach(ta => {
+      // Always update print mirror even if tab is hidden
+      let mirror = ta.nextElementSibling;
+      if (!mirror || !mirror.classList.contains('print-mirror')) {
+        mirror = document.createElement('div');
+        mirror.className = 'print-mirror';
+        ta.parentNode.insertBefore(mirror, ta.nextSibling);
+      }
+      mirror.textContent = ta.value;
+      syncTextarea(ta);
+    });
+  }
+
+  function toggleCardPrint(cb, cardId) {
+    const card = document.getElementById(cardId);
+    if (card) {
+      card.classList.toggle('unchecked-hide', !cb.checked);
+    }
+    saveToStorage();
+  }
+
+  // Render logs
+  function renderLogs() {
+    const container = document.getElementById('logContainer');
+    container.innerHTML = '';
+    logs.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'log-row';
+      row.innerHTML = `
+        <input type="date" value="${escapeHtml(item.date)}" onchange="updateLog(${idx}, 'date', this.value)">
+        <input type="text" placeholder="통화/면담 대상" value="${escapeHtml(item.target)}" oninput="updateLog(${idx}, 'target', this.value)">
+        <input type="text" placeholder="주요 소통 내용" value="${escapeHtml(item.content)}" oninput="updateLog(${idx}, 'content', this.value)">
+        <button class="btn-sm no-print" onclick="removeLog(${idx})" title="삭제">✕</button>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function addLogRow() {
+    const today = new Date().toISOString().slice(0, 10);
+    logs.push({ date: today, target: '', content: '' });
+    renderLogs();
+    saveToStorage();
+  }
+
+  function updateLog(idx, key, val) {
+    logs[idx][key] = val;
+    saveToStorage();
+  }
+
+  function removeLog(idx) {
+    if (logs.length <= 1) {
+      logs[0] = { date: '', target: '', content: '' };
+    } else {
+      logs.splice(idx, 1);
+    }
+    renderLogs();
+    saveToStorage();
+  }
+
+  // Save & Load
+  function collectData() {
+    const data = { fields: {}, checks: {}, logs: logs };
+    document.querySelectorAll('[data-field]').forEach(el => {
+      data.fields[el.dataset.field] = el.value;
+    });
+    document.querySelectorAll('[data-check]').forEach(el => {
+      data.checks[el.dataset.check] = el.checked;
+    });
+    return data;
+  }
+
+  function applyData(data) {
+    if (!data) return;
+    if (data.fields) {
+      document.querySelectorAll('[data-field]').forEach(el => {
+        if (data.fields.hasOwnProperty(el.dataset.field)) {
+          el.value = data.fields[el.dataset.field];
+        }
+      });
+    }
+    if (data.checks) {
+      document.querySelectorAll('[data-check]').forEach(el => {
+        if (data.checks.hasOwnProperty(el.dataset.check)) {
+          el.checked = data.checks[el.dataset.check];
+          if (el.dataset.check.startsWith('req')) {
+            const cardId = 'card_' + el.dataset.check;
+            const card = document.getElementById(cardId);
+            if (card) card.classList.toggle('unchecked-hide', !el.checked);
+          }
+          if (el.closest('.checklist-item')) {
+            el.closest('.checklist-item').classList.toggle('checked', el.checked);
+          }
+        }
+      });
+    }
+    if (Array.isArray(data.logs) && data.logs.length > 0) {
+      logs = data.logs;
+    }
+    renderLogs();
+    syncAllTextareas();
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      const now = new Date();
+      const t = now.toTimeString().slice(0, 8);
+      document.getElementById('saveStatus').textContent = `자동저장됨 (${t})`;
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function loadFromStorage() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        applyData(JSON.parse(raw));
+        document.getElementById('saveStatus').textContent = '이전 작성본 불러옴';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  }
+
+  function resetToDefault() {
+    if (!confirm('현재 수정한 내용을 모두 지우고 최초 초안으로 되돌리시겠습니까?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    applyData(JSON.parse(JSON.stringify(defaultData)));
+    showToast('초안으로 초기화되었습니다.');
+    document.getElementById('saveStatus').textContent = '초기화됨';
+  }
+
+  // Tabs
+  function switchTab(tabId) {
+    document.querySelectorAll('.sheet').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+    setTimeout(syncAllTextareas, 30);
+  }
+
+  // Print
+  function printCurrentSheet() {
+    syncAllTextareas();
+    window.print();
+  }
+
+  // Copy for HWP / Word
+  function copyCurrentAsText() {
+    const activeTab = document.querySelector('.sheet.active').id;
+    const d = collectData();
+    let text = '';
+
+    if (activeTab === 'tab-parent') {
+      text += `[학교폭력(성 사안) 발생 신고 및 보호자 의견서]\n`;
+      text += `수신: ${d.fields.p_recipient} / 작성일: ${d.fields.p_date}\n\n`;
+      text += `1. 관련 학생 및 작성자 인적사항\n`;
+      text += `- 피해학생(B): ${d.fields.p_victim}\n`;
+      text += `- 가해 추정 학생(A): ${d.fields.p_perpetrator}\n`;
+      text += `- 작성자(보호자): ${d.fields.p_parent_name} (${d.fields.p_parent_phone})\n\n`;
+      text += `2. 사건 발생 경위\n`;
+      text += `- 일시: ${d.fields.p_inc_date}\n`;
+      text += `- 장소: ${d.fields.p_inc_place}\n`;
+      text += `- 목격자: ${d.fields.p_witnesses}\n`;
+      text += `- 당시 상황 및 피해 내용:\n${d.fields.p_inc_detail}\n\n`;
+      text += `- 사건 인지 경위:\n${d.fields.p_inc_aware}\n\n`;
+      text += `3. 선행 괴롭힘 정황 (지속성 및 고의성)\n${d.fields.p_prior}\n\n`;
+      text += `3-1. 핵심 정황증거 및 초기 조사 과정의 문제 제기 (진술 오염 우려)\n${d.fields.p_evidence}\n\n`;
+      text += `4. 피해학생의 평소 성향 및 현재 심리 상태\n${d.fields.p_emotion}\n\n`;
+      text += `5. 보호자 요구사항\n`;
+      if (d.checks.req1) text += `가. 원칙적·공식적 사안 처리\n${d.fields.p_req1}\n\n`;
+      if (d.checks.req2) text += `나. 피해학생 보호조치 및 가·피해학생 분리\n${d.fields.p_req2}\n\n`;
+      if (d.checks.req3) text += `다. 가해학생 및 가해 측 보호자의 진심 어린 사과\n${d.fields.p_req3}\n\n`;
+      if (d.checks.req4) text += `라. 교내 전수조사 및 인성교육·재발 방지 대책\n${d.fields.p_req4}\n\n`;
+      text += `위 내용은 사실과 다름이 없음을 확인합니다.\n작성자(보호자): ${d.fields.p_sign_name} (서명 또는 인)`;
+    } else if (activeTab === 'tab-student') {
+      text += `[피해학생 사안 진술서 (확인서)]\n`;
+      text += `작성 학생: ${d.fields.s_name} / 작성일: ${d.fields.s_date}\n`;
+      text += `사건 일시 및 장소: ${d.fields.s_inc_date} / ${d.fields.s_inc_place}\n\n`;
+      text += `1. 언제, 어디서, 누가 어떤 행동을 했나요?\n${d.fields.s_q1}\n\n`;
+      text += `2. 내가 어떻게 반응했고, 상대방은 무슨 말을 했나요?\n${d.fields.s_q2}\n\n`;
+      text += `3. 같이 있던 친구들(목격자)\n${d.fields.s_q3}\n\n`;
+      text += `4. 이전의 괴롭힘이나 불편한 일\n${d.fields.s_q4}\n\n`;
+      text += `5. 현재 기분과 바라는 점\n${d.fields.s_q5}\n\n`;
+      text += `작성자(학생): ${d.fields.s_sign_name} (서명)`;
+    } else if (activeTab === 'tab-qa') {
+      text += `[학교폭력 전담조사관 면담 예상 질문 및 답변 가이드]\n\n`;
+      const qaLabels = [
+        ['Q1. A학생이랑 원래 친한 사이였니? 같은 반이었던 적이 있어?', 'qa_1'],
+        ['Q2. 평소에 A학생이 다른 친구들한테도 비슷하게 행동하는 걸 본 적이 있니?', 'qa_2'],
+        ['Q3. 그날 점심시간에 어디서 누구랑 무엇을 하고 있었니?', 'qa_3'],
+        ['Q4. A학생이 구체적으로 어떻게 했는지 말해줄 수 있어?', 'qa_4'],
+        ['Q5. 실수로 스친 것 같았니, 아니면 일부러 만진 것 같았니?', 'qa_5'],
+        ['Q6. 만졌을 때 너는 어떻게 반응했고, A는 무슨 말을 했어?', 'qa_6'],
+        ['Q7. 그날(12월 2일) 전에도 A학생 때문에 기분 나쁘거나 힘들었던 적이 있었니?', 'qa_7'],
+        ['Q8. 11월에 그런 일이 있었을 때 왜 대응하거나 선생님·부모님께 말씀 안 드렸어?', 'qa_8'],
+        ['Q9. 그날 학교에서 바로 담임선생님께 말씀드리지 않고 밤에 부모님께 말한 이유가 있어?', 'qa_9'],
+        ['Q10. 그때 옆에서 보거나 들은 친구(목격자)가 있니?', 'qa_10'],
+        ['Q11. 사건 이후에 A학생을 학교에서 다시 마주친 적이 있니? 그때 어땠어?', 'qa_11'],
+        ['Q12. 요즘 학교생활하면서 특히 힘들거나 억울한 점이 있어?', 'qa_12'],
+        ['Q13. A학생이나 학교에 바라는 점이 있어?', 'qa_13'],
+        ['Q14. 마지막으로 조사관님께 더 하고 싶은 말이 있니?', 'qa_14']
+      ];
+      qaLabels.forEach(([q, k]) => {
+        text += `${q}\nA. ${d.fields[k]}\n\n`;
+      });
+    } else if (activeTab === 'tab-strategy') {
+      text += `[무물증·상대방 부인(모르쇠) 대응 전략 및 심증 논리 정리]\n\n`;
+      text += `1. 현재 상황의 핵심 문제점\n${d.fields.st_problem}\n\n`;
+      text += `2. 해결책 — 6가지 핵심 논리\n`;
+      text += `[논리 1] 서로 친분이 없음(무고 동기 부재)\n${d.fields.st_sol1}\n\n`;
+      text += `[논리 2] 구름사다리 현장 목격자 진술서 제출 완료\n${d.fields.st_sol2}\n\n`;
+      text += `[논리 3] 억울함으로 교내 상담 진행 중\n${d.fields.st_sol3}\n\n`;
+      text += `[논리 4] 5-2반 내 유사 성적 장난 목격\n${d.fields.st_sol4}\n\n`;
+      text += `[논리 5] "네가 만만해서" 발언 및 주위 배회로 내려온 정황\n${d.fields.st_sol5}\n\n`;
+      text += `[논리 6] 돌아오는 길 발 구르기·과한 액션 분풀이\n${d.fields.st_sol6}\n\n`;
+      text += `3. 전담조사관 추가 조사 요청 사항\n${d.fields.st_request}\n\n`;
+      text += `4. 상대방 '모르쇠' 대응 핵심 진술 멘트\n${d.fields.st_script}`;
+    } else {
+      text += `[추천 현실 대응 순서 및 소통 기록]\n`;
+      text += `1단계(지금 당장): 학폭위 정식 접수(보호자 의견서) + 즉시 분리 + 방학 전 목격자 조사 요청 + 심리상담 시작\n`;
+      text += `2단계(조사~학폭위): 전담조사관 면담(11월 선행 괴롭힘 포함) + 가해 측 태도 확인(부인 시 경찰 신고 병행 검토)\n`;
+      text += `3단계(학폭위 후): 6학년 반 분리 확정 확인 + 사과 거부/2차 가해 시 학폭위 결과 및 상담기록으로 민사소송 검토\n\n`;
+      text += `[학교·기관 소통 기록 일지]\n`;
+      logs.forEach(l => {
+        text += `- [${l.date}] (${l.target}) ${l.content}\n`;
+      });
+      text += `\n[메모 및 주의사항]\n${d.fields.g_notes}`;
+    }
+
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('클립보드에 복사되었습니다. 한글(HWP) 등에 붙여넣기 하세요.');
+    }).catch(() => {
+      alert('복사에 실패했습니다. 브라우저 권한을 확인해 주세요.');
+    });
+  }
+
+  // JSON Export / Import
+  function exportJSON() {
+    const dataStr = JSON.stringify(collectData(), null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `학교폭력_보호자의견서_백업_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('JSON 백업 파일이 다운로드되었습니다.');
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        applyData(parsed);
+        saveToStorage();
+        showToast('백업 파일을 불러왔습니다.');
+      } catch (err) {
+        alert('올바른 JSON 백업 파일이 아닙니다.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  // Init
+  window.addEventListener('DOMContentLoaded', () => {
+    captureDefaults();
+    renderLogs();
+    loadFromStorage();
+
+    try {
+      const savedSize = localStorage.getItem(VIEW_SIZE_KEY);
+      if (savedSize) setViewSize(savedSize);
+    } catch (e) {}
+
+    syncAllTextareas();
+    setTimeout(syncAllTextareas, 150);
+
+    document.querySelectorAll('[data-field]').forEach(el => {
+      el.addEventListener('input', () => {
+        if (el.tagName === 'TEXTAREA') syncTextarea(el);
+        saveToStorage();
+      });
+    });
+
+    document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.checklist-item').classList.toggle('checked', cb.checked);
+        saveToStorage();
+      });
+    });
+  });
+
+  window.addEventListener('load', syncAllTextareas);
+  window.addEventListener('resize', syncAllTextareas);
+</script>
+</body>
+</html>
